@@ -6,6 +6,7 @@ Sitio web responsive de turismo ficticio desarrollado como proyecto formativo de
 > Latitud Sur es una agencia ficticia creada con fines educativos y de portfolio. Los paquetes, precios, datos de contacto, testimonios y nombres de los viajeros son contenido demostrativo.
 
 ## Vista previa
+Además del trabajo sobre CRM, diseñé y desarrollé una **página web** para la agencia, con el fin de complementar la experiencia del usuario y simular un entorno real de negocio.
 
 ![Banner de Latitud Sur](imagenes/banner.jpg)
 
