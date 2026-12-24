@@ -80,6 +80,24 @@ Luego visita <http://localhost:5500>.
 
 Si utilizas VS Code, también puedes abrir el proyecto con la extensión **Live Server** y ejecutar `Open with Live Server`.
 
+## Publicación
+
+Este repositorio puede desplegarse como sitio estático mediante GitHub Pages:
+
+1. Abre el repositorio en GitHub.
+2. Ingresa a **Settings → Pages**.
+3. En **Build and deployment**, selecciona **Deploy from a branch**.
+4. Elige la rama `main` y la carpeta `/ (root)`.
+5. Guarda la configuración y espera a que termine el despliegue.
+
+La URL de GitHub Pages suele tener el formato:
+
+```text
+https://molly2605.github.io/Latitud-Sur/
+```
+
+Si el proyecto usa además Netlify, cada despliegue debe configurarse por separado. GitHub Pages no publica automáticamente una aplicación ya publicada en Netlify. Después de publicar cambios, puede ser necesario esperar el despliegue y actualizar con `Ctrl + F5` para evitar una versión guardada en caché.
+
 ## Integración con Salesforce
 
 El formulario de contacto envía los datos a Salesforce con el método `POST`.
