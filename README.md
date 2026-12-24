@@ -1,12 +1,9 @@
 # Latitud Sur
 
-Sitio web responsive de turismo ficticio desarrollado como proyecto formativo de experiencia práctica en CRM con Salesforce.
-
-> [!NOTE]
-> Latitud Sur es una agencia ficticia creada con fines educativos y de portfolio. Los paquetes, precios, datos de contacto, testimonios y nombres de los viajeros son contenido demostrativo.
+Sitio web responsive de turismo desarrollado como proyecto formativo de experiencia práctica en CRM con Salesforce.
 
 ## Vista previa
-Además del trabajo sobre CRM, diseñé y desarrollé una **página web** para la agencia, con el fin de complementar la experiencia del usuario y simular un entorno real de negocio.
+Además del trabajo sobre CRM, diseñé y desarrollé una **página web** para Latitud Sur, con el objetivo de ofrecer una experiencia completa y transmitir la identidad de una agencia de viajes moderna.
 
 ![Banner de Latitud Sur](imagenes/banner.jpg)
 
@@ -14,7 +11,7 @@ Además del trabajo sobre CRM, diseñé y desarrollé una **página web** para l
 
 Este proyecto fue desarrollado en el marco de una experiencia práctica como becaria en **Salesforce Argentina**. La propuesta consistió en aprender conceptos de CRM trabajando sobre un caso de prueba para una empresa llamada **Latitud Sur**, basada en una agencia de viajes que no contaba con un sitio web.
 
-El resultado combina una landing page de viajes con un formulario conectado a Salesforce mediante Web-to-Lead, permitiendo simular el recorrido desde la exploración de destinos hasta la captura de un posible cliente.
+El resultado combina una landing page de viajes con un formulario conectado a Salesforce mediante Web-to-Lead, mostrando el recorrido desde la exploración de destinos hasta la captura de un potencial cliente.
 
 ### Objetivos
 
@@ -31,7 +28,7 @@ El resultado combina una landing page de viajes con un formulario conectado a Sa
 - Banner principal con animación de entrada.
 - Catálogo visual de paquetes turísticos.
 - Sección de servicios para vuelos, tours, traslados y hoteles.
-- Testimonios demostrativos.
+- Sección de testimonios de viajeros.
 - Animaciones al hacer scroll.
 - Desplazamiento suave hacia el formulario de contacto.
 - Captura de leads mediante Salesforce Web-to-Lead.
@@ -118,7 +115,7 @@ Para conectar el formulario con una organización propia:
 7. Prueba el envío desde una organización sandbox o de pruebas antes de usar datos reales.
 
 > [!IMPORTANT]
-> Los identificadores de una organización Salesforce pertenecen a una configuración específica y no deben utilizarse con datos reales si no están asociados a tu entorno. Para demostrar el proyecto, se recomienda reemplazar la integración por tu propio Web-to-Lead o mostrarla como mock/prototipo.
+> Los identificadores de una organización Salesforce pertenecen a una configuración específica y deben reemplazarse por los de tu entorno antes de publicar.
 
 ## Personalización
 
@@ -126,7 +123,7 @@ Para conectar el formulario con una organización propia:
 - Las secciones y el contenido están en `index.html`.
 - Las animaciones y el desplazamiento están en `js/script.js`.
 - Las imágenes pueden reemplazarse manteniendo las rutas actuales o actualizando las referencias en el HTML y CSS.
-- Antes de publicar, reemplaza los datos ficticios del footer, los testimonios y los precios.
+- Antes de publicar, verifica los datos reales del footer, los testimonios y los precios.
 
 ## Decisiones de desarrollo
 
@@ -134,7 +131,7 @@ Para conectar el formulario con una organización propia:
 - Los estilos se centralizan en un único archivo CSS.
 - Las imágenes se almacenan localmente para que el sitio pueda visualizarse sin servicios externos adicionales.
 - El formulario utiliza Salesforce Web-to-Lead, sin procesar ni almacenar datos en el repositorio.
-- La integración fue diseñada como una demostración educativa; no incluye un backend propio ni validaciones comerciales adicionales.
+- La integración presenta el flujo educativo de captura de contactos y puede ampliarse con validaciones, automatizaciones y un backend propio.
 
 ## Estado actual
 
@@ -153,7 +150,7 @@ Pendientes sugeridos para una versión de producción:
 - Añadir política de privacidad y aceptación de términos.
 - Configurar metadata SEO y Open Graph.
 - Optimizar imágenes y accesibilidad.
-- Reemplazar nombres, testimonios y logos ficticios.
+- Validar nombres, testimonios y recursos gráficos con su autorización correspondiente.
 - Incorporar pruebas automatizadas.
 
 ## Recursos de marca y créditos

@@ -1,772 +1,825 @@
-/* ==================================== */
-/* === 0. ESTILOS BASE Y VARIABLES === */
-/* ==================================== */
-
 :root {
-    /* Paleta de colores ajustada: azul marino oscuro, azul celeste/verdoso, y beige claro */
-    --color-primary: #002B44;       /* Azul marino oscuro (Encabezados, fondo de paquetes, footer) */
-    --color-secondary: #0A737D;     /* Azul/Verde oscuro (Botones de reserva principal) */
-    --color-accent: #1BB6AA;        /* Celeste brillante (Acentos, hovers) */
-    --color-background-main: #F7F7F3; /* Fondo principal (Beige muy claro) */
-    --color-text-light: #526369;    /* Gris/Azul para párrafos */
-    --color-card-bg: #EAEAEA;       /* Gris claro (Fondo de testimonios) */
-    --color-white: #fff;
+    --color-primary: #123447;
+    --color-secondary: #187f78;
+    --color-accent: #5dc1b5;
+    --color-sand: #f4efe6;
+    --color-background: #f8faf8;
+    --color-text: #53666d;
+    --color-white: #ffffff;
+    --shadow-sm: 0 10px 30px rgba(18, 52, 71, 0.08);
+    --shadow-lg: 0 24px 60px rgba(18, 52, 71, 0.16);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
 }
 
 body {
-    background-color: var(--color-background-main);
+    overflow-x: hidden;
+    background: var(--color-background);
     color: var(--color-primary);
+    font-family: "Poppins", sans-serif;
     line-height: 1.6;
-    overflow-x: hidden; 
-    padding-top: 80px; /* Espacio para el header fijo */
+    padding-top: 76px;
 }
 
-h1, h2, h3 {
-    font-weight: 700;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-.section-title {
-    color: var(--color-primary);
-    text-align: center;
-    margin-bottom: 50px;
-    font-size: 2.2rem;
+a {
+    color: inherit;
 }
-
-/* Estilos de botones generales */
-.button {
-    text-decoration: none;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 25px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
-    display: inline-block;
-}
-.button:hover {
-    transform: translateY(-2px);
-}
-.button-primary {
-    background-color: var(--color-secondary); 
-    color: var(--color-white);
-    font-weight: 600;
-}
-.button-primary:hover {
-    background-color: #085D64;
-}
-.button-secondary {
-    background-color: var(--color-primary); 
-    color: var(--color-white);
-    padding: 10px 20px;
-    font-size: 0.95rem;
-}
-.button-secondary:hover {
-    background-color: var(--color-accent);
-}
-.button-reserve {
-    background-color: var(--color-accent);
-    color: var(--color-white);
-    padding: 8px 20px;
-    margin-top: 15px;
-    font-size: 0.9rem;
-}
-.button-reserve:hover {
-    background-color: #15988e;
-}
-
-/* ==================================== */
-/* === 1. HEADER / NAV */
-/* ==================================== */
 
 .header {
-    background-color: var(--color-white);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     position: fixed;
-    width: 100%;
+    z-index: 100;
     top: 0;
     left: 0;
-    z-index: 100;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(18, 52, 71, 0.08);
+    backdrop-filter: blur(14px);
 }
+
 .header-container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 20px 60px;
-    max-width: 1300px;
+    justify-content: space-between;
+    max-width: 1240px;
+    height: 76px;
     margin: 0 auto;
+    padding: 0 32px;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: 700;
     color: var(--color-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-decoration: none;
 }
 
 .nav-menu ul {
     display: flex;
+    align-items: center;
+    gap: 28px;
     list-style: none;
-    gap: 30px;
-}
-.nav-menu a {
-    color: var(--color-primary);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-.nav-menu a:hover {
-    color: var(--color-accent);
 }
 
-/* ==================================== */
-/* === 2. SECCIÓN BANNER (Captura 161) === */
-/* ==================================== */
+.nav-menu a {
+    position: relative;
+    color: var(--color-primary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav-menu a::after {
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    content: "";
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.nav-menu a:hover::after {
+    transform: scaleX(1);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-sand);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 1.35rem;
+}
 
 .section-banner {
-    height: 100vh;
-    background: url("../imagenes/banner.jpg") no-repeat center center/cover; 
-    position: relative; /* CLAVE para posicionar el logo ABSOLUTO */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: var(--color-white);
-    padding-top: 0; 
-}
-
-/* Overlay para oscurecer la imagen y mejorar la lectura */
-.section-banner::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; 
-    height: 100%;
-    background-color: rgba(0,0,0,0.45); 
-}
-
-/* CONTENEDOR CENTRAL DEL TEXTO */
-.banner-overlay {
     position: relative;
-    z-index: 2;
-    /* Para el JS: Estado inicial invisible/desplazado */
-    opacity: 0; 
-    transform: translateY(30px);
-    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
-    
-    /* Necesario para que el texto y el botón se centren */
-    display: flex; 
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-}
-/* Para el JS: Estado final visible y en posición */
-.banner-overlay.is-visible {
-    opacity: 1; 
-    transform: translateY(0);
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(100vh - 76px);
+    background:
+        linear-gradient(90deg, rgba(10, 37, 50, 0.82) 0%, rgba(10, 37, 50, 0.38) 58%, rgba(10, 37, 50, 0.08) 100%),
+        url("../imagenes/banner.jpg") center 48% / cover no-repeat;
+    color: var(--color-white);
 }
 
-/* ESTILOS DEL LOGO PNG EN LA ESQUINA SUPERIOR IZQUIERDA */
-.banner-logo-animated {
-    width: 250px; 
-    height: auto;
-    position: absolute; /* Posicionamiento CLAVE */
-    top: 50px;       /* Distancia desde arriba */
-    left: 80px;      /* Distancia desde la izquierda */
-    z-index: 3; 
-    
-    /* Animación: desliza desde arriba */
+.banner-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 120px 32px 100px;
     opacity: 0;
-    transform: translateY(-20px); 
-    transition: opacity 1.2s ease-out, transform 1.2s ease-out; 
-    transition-delay: 0.2s; 
+    transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s ease;
 }
-.banner-overlay.is-visible .banner-logo-animated {
+
+.banner-overlay.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Estilos del texto central */
+.banner-logo-animated {
+    width: 110px;
+    margin-bottom: 38px;
+    border-radius: 18px;
+}
+
 .banner-title {
-    font-size: 3.5rem;
-    line-height: 1.2;
-    margin-bottom: 10px;
+    max-width: 720px;
+    font-size: clamp(3rem, 6vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
 }
 
 .banner-subtitle {
-    margin-top: 15px;
-    font-size: 1.3rem;
-    font-weight: 300;
+    margin: 24px 0 34px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
 
-/* ==================================== */
-/* === 3. SECCIÓN MISIÓN (Captura 162) === */
-/* ==================================== */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.button-primary,
+.button-reserve {
+    background: var(--color-accent);
+    color: #0d3537;
+}
+
+.button-primary:hover,
+.button-reserve:hover {
+    background: #78d1c7;
+    box-shadow: 0 12px 28px rgba(93, 193, 181, 0.28);
+    transform: translateY(-3px);
+}
+
+.button-secondary {
+    border: 1px solid rgba(18, 52, 71, 0.12);
+    background: transparent;
+    color: var(--color-primary);
+}
+
+.button-secondary:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.section-title {
+    margin-bottom: 48px;
+    color: var(--color-primary);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
 
 .section-mision {
-    padding: 100px 60px;
-    background-color: var(--color-background-main);
+    padding: 120px 32px;
 }
+
 .mision-content {
-    display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 60px;
+    gap: 80px;
+    max-width: 1180px;
+    margin: 0 auto;
 }
-.mision-text {
-    flex: 1;
-    max-width: 50%;
-}
+
 .mision-text .section-title {
+    margin: 12px 0 22px;
     text-align: left;
-    margin-bottom: 15px;
-    margin-top: 10px;
 }
-.mision-text p {
-    color: var(--color-text-light);
-    margin-bottom: 30px;
-}
+
 .mision-icon {
-    /* Estilo del ícono (círculo celeste/azul) */
-    width: 30px; 
-    height: 30px;
-    background-color: var(--color-accent);
+    width: 48px;
+    height: 48px;
+    border: 13px solid #dff2ef;
     border-radius: 50%;
-    margin-bottom: 10px;
-    /* Añadir el ícono real aquí */
+    background: var(--color-secondary);
 }
-.mision-buttons a {
-    margin-right: 15px;
+
+.mision-text p {
+    max-width: 580px;
+    margin-bottom: 30px;
+    color: var(--color-text);
+    font-size: 1.02rem;
+}
+
+.mision-buttons {
+    display: flex;
+    gap: 12px;
 }
 
 .mision-image-container {
-    flex: 1;
-    max-width: 45%;
-}
-.mision-image {
-    /* Dimensiones de la imagen en Captura 162 */
-    width: 100%; 
-    height: 400px; 
-    object-fit: cover; 
-    border-radius: 12px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
 }
 
-/* ============================================= */
-/* === 4. SECCIONES PAQUETES (163 y 164) === */
-/* ============================================= */
+.mision-image-container::before {
+    position: absolute;
+    right: -24px;
+    bottom: -24px;
+    width: 55%;
+    height: 65%;
+    border-radius: 28px;
+    background: var(--color-sand);
+    content: "";
+}
+
+.mision-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 500px;
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+}
 
 .section-packages {
-    padding: 80px 40px 40px;
-    background-color: var(--color-white); 
+    padding: 110px 32px 40px;
+    background: var(--color-white);
 }
+
 .section-paquetes-bottom {
-    padding-top: 0; 
-    padding-bottom: 100px;
+    padding-top: 20px;
+    padding-bottom: 110px;
 }
 
 .packages-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    max-width: 1300px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1180px;
     margin: 0 auto;
 }
 
 .package-card {
-    background-color: var(--color-primary); /* Fondo azul marino de la tarjeta */
-    border-radius: 10px;
-    width: 350px; 
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: transform 0.3s;
-    color: var(--color-white); /* Texto blanco dentro de la tarjeta */
-    
-    /* Animación al scroll */
+    border: 1px solid rgba(18, 52, 71, 0.08);
+    border-radius: 22px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.package-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transform: translateY(36px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
 }
 
-/* Animación al scroll */
 .package-card.visible {
     opacity: 1;
     transform: translateY(0);
 }
-/* Retraso para que los paquetes aparezcan uno tras otro */
-.packages-grid .package-card:nth-child(2) { transition-delay: 0.1s; }
-.packages-grid .package-card:nth-child(3) { transition-delay: 0.2s; }
-.packages-grid .package-card:nth-child(4) { transition-delay: 0.3s; }
-.packages-grid .package-card:nth-child(5) { transition-delay: 0.4s; }
-.packages-grid .package-card:nth-child(6) { transition-delay: 0.5s; }
 
+.package-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+}
 
 .package-image-container {
-    width: 100%;
-    height: 180px; /* Altura de imagen de paquete */
+    height: 230px;
     overflow: hidden;
 }
+
 .package-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    transition: transform 0.5s ease;
+}
+
+.package-card:hover .package-image {
+    transform: scale(1.04);
 }
 
 .package-details {
-    padding: 20px 20px 25px;
-    text-align: center;
-}
-.package-title {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-}
-.package-price {
-    font-size: 1.1rem;
-    font-weight: 300;
-    margin-bottom: 10px;
-}
-.package-list {
-    list-style: none;
-    text-align: left;
-    padding-left: 0;
-    margin-bottom: 15px;
-    font-size: 0.9rem;
-}
-.package-list li {
-    padding: 2px 0;
+    padding: 26px;
 }
 
-/* ================================================= */
-/* === 5. SECCIÓN SERVICIOS AGENCIA (Captura 165) === */
-/* ================================================= */
+.package-title {
+    margin-bottom: 4px;
+    font-size: 1.35rem;
+}
+
+.package-price {
+    margin-bottom: 18px;
+    color: var(--color-secondary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.package-list {
+    min-height: 150px;
+    margin-bottom: 20px;
+    color: var(--color-text);
+    font-size: 0.91rem;
+    list-style: none;
+}
+
+.package-list li {
+    position: relative;
+    padding: 5px 0 5px 17px;
+}
+
+.package-list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    content: "✓";
+    font-weight: 700;
+}
+
+.button-reserve {
+    width: 100%;
+}
 
 .section-agency-services {
-    padding: 100px 60px;
-    background-color: var(--color-background-main);
+    padding: 110px 32px;
+    background: var(--color-sand);
 }
+
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); 
-    gap: 40px;
-    max-width: 1000px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1180px;
     margin: 0 auto;
 }
+
 .service-item {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    
-    /* Animación al scroll */
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    gap: 24px;
+    min-height: 180px;
+    padding: 16px;
+    border: 1px solid rgba(18, 52, 71, 0.07);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.82);
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
+
 .service-item.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
 .service-image {
-    /* Tamaño para las imágenes cuadradas de servicio */
-    width: 120px; 
-    height: 120px;
+    width: 150px;
+    height: 150px;
+    border-radius: 16px;
     object-fit: cover;
-    border-radius: 8px;
-    flex-shrink: 0; 
-}
-.service-title {
-    color: var(--color-primary);
-    margin-top: 0;
-    margin-bottom: 5px;
-    font-size: 1.15rem;
-}
-.service-text p {
-    color: var(--color-text-light);
-    font-size: 0.95rem;
 }
 
-/* =================================================== */
-/* === 6. SECCIÓN TESTIMONIOS (Captura 166) === */
-/* =================================================== */
+.service-title {
+    margin-bottom: 8px;
+    font-size: 1.18rem;
+}
+
+.service-text p {
+    color: var(--color-text);
+    font-size: 0.92rem;
+}
 
 .section-testimonials {
-    padding: 100px 60px;
-    background-color: var(--color-white);
+    padding: 110px 32px;
+    background: var(--color-primary);
 }
+
+.section-testimonials .section-title {
+    color: var(--color-white);
+}
+
 .testimonials-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1180px;
     margin: 0 auto;
 }
+
 .testimonial-card {
-    background-color: var(--color-card-bg); /* Fondo de testimonio gris claro */
     padding: 30px;
-    border-radius: 10px;
-    max-width: 350px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    
-    /* Animación al scroll */
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
+
 .testimonial-card.visible {
     opacity: 1;
     transform: translateY(0);
 }
-/* Retraso escalonado */
-.testimonials-grid .testimonial-card:nth-child(2) { transition-delay: 0.2s; }
-.testimonials-grid .testimonial-card:nth-child(3) { transition-delay: 0.4s; }
 
-
-.testimonial-card p {
-    color: var(--color-text-light);
-    font-style: italic;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
+.testimonial-card > p {
+    min-height: 150px;
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.96rem;
 }
+
 .traveler-info {
     display: flex;
     align-items: center;
-    margin-top: 15px;
 }
+
 .traveler-avatar {
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
+    margin-right: 14px;
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
     object-fit: cover;
-    margin-right: 15px;
 }
+
 .traveler-name {
-    font-weight: 600;
-    color: var(--color-primary);
     margin: 0;
+    font-weight: 700;
 }
+
 .traveler-rating {
-    color: gold;
-    font-size: 0.9rem;
+    color: #f5cb67;
+    letter-spacing: 0.12em;
 }
-
-
-
-
-
-/* =================================================== */
-/* === 7. SECCIÓN FORMULARIO DE CONTACTO (Añadido) === */
-/* =================================================== */
-
-.section-contact-form {
-    padding: 80px 40px;
-    background-color: var(--color-background-main);
-}
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    max-width: 500px;
-    margin: 0 auto;
-}
-.contact-form input, .contact-form textarea {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    color: #333;
-}
-.contact-form textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-
-
-/* =================================================== */
-/* === 8. FOOTER SIMPLIFICADO (Captura 167 - Info) === */
-/* =================================================== */
-
-.footer {
-    background-color: var(--color-primary); /* Azul marino de fondo */
-    color: var(--color-white);
-    padding: 60px 40px 10px;
-}
-
-/* Contenedor del footer simplificado (solo info) */
-.footer-container-simplified {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-bottom: 40px;
-    
-    /* Centrar la información */
-    display: flex;
-    justify-content: center;
-}
-
-.footer-info-group {
-    display: flex;
-    justify-content: space-between;
-    gap: 60px; /* Separación entre los bloques de info */
-    max-width: 900px;
-    width: 100%;
-}
-
-.contact-details {
-    /* Aquí se mantienen los estilos de texto para Dirección, Contacto, Horarios */
-}
-.contact-title {
-    color: var(--color-accent); /* Títulos en celeste */
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-.contact-details p {
-    margin: 5px 0;
-    font-size: 0.95rem;
-    color: #c0c0c0; /* Texto gris claro */
-}
-.contact-details .email {
-    color: var(--color-white);
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 10px;
-    border-top: 1px solid #334e62;
-    font-size: 0.85rem;
-    color: #a0a0a0;
-}
-.footer-bottom p {
-    margin: 5px 0;
-}
-/* =================================================== */
-/* === MEDIA QUERIES (PARA ADAPTAR A DISPOSITIVOS) === */
-/* =================================================== */
-
-/* =================================================== */
-/* === MEDIA QUERIES (RESPONSIVE DESIGN) FINAL === */
-/* =================================================== */
-
-/* --- AJUSTES GENERALES PARA TABLETS Y MÓVILES (Menos de 1000px) --- */
-@media (max-width: 1000px) {
-    
-    body {
-        padding-top: 70px; /* Ajuste para el header fijo en móvil */
-    }
-    .header-container {
-        padding: 15px 20px;
-    }
-    .nav-menu {
-        /* Puedes ocultar o crear un menú hamburguesa si lo necesitas */
-        display: none; 
-    }
-    .section-title {
-        font-size: 1.8rem;
-        margin-bottom: 30px;
-    }
-
-    /* 1. SECCIÓN MISIÓN (Te facilitamos el viajar) */
-    .mision-content {
-        flex-direction: column; /* Apilamiento vertical */
-        text-align: center;
-        padding: 0;
-    }
-    .mision-text, .mision-image-container {
-        max-width: 90%;
-        margin: 0 auto;
-    }
-    .mision-text .section-title {
-        text-align: center;
-    }
-    .mision-icon {
-        margin: 0 auto 10px;
-    }
-    
-    /* 2. SECCIONES PAQUETES */
-    .packages-grid {
-        flex-direction: column;
-        gap: 30px;
-    }
-    .package-card {
-        width: 90%; /* Hace que las tarjetas ocupen casi todo el ancho */
-        margin: 0 auto;
-    }
-
-    /* 3. SECCIÓN SERVICIOS AGENCIA (Nos encargamos...) */
-    .services-grid {
-        grid-template-columns: 1fr; /* Una sola columna para apilar */
-        max-width: 90%;
-        margin: 0 auto;
-        gap: 30px;
-    }
-    .service-item {
-        flex-direction: column; /* Apila imagen y texto dentro del item */
-        align-items: center;
-        text-align: center;
-    }
-
-    /* 4. SECCIÓN TESTIMONIOS */
-    .testimonials-grid {
-        flex-direction: column;
-        align-items: center;
-    }
-    .testimonial-card {
-        max-width: 90%;
-    }
-
-    /* 5. SECCIÓN CONTACTO Y FARO */
-    .contact-combined-container {
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
-    }
-    .contact-form-block {
-        width: 90%;
-        margin: 0 auto;
-        text-align: center; /* Centrar el bloque */
-    }
-    .contact-form-block .section-title {
-        text-align: center;
-    }
-    .faro-image-block {
-        width: 90%;
-    }
-
-    /* 6. FOOTER */
-    .footer-container-simplified {
-        padding: 20px;
-    }
-    .footer-info-group {
-        flex-direction: column;
-        gap: 30px;
-        text-align: center;
-        align-items: center;
-    }
-}
-
-
-/* --- AJUSTES FINALES PARA TELÉFONOS (Menos de 768px) --- */
-@media (max-width: 768px) {
-
-    .banner-title {
-        font-size: 2.5rem;
-    }
-    
-    /* Ajuste para centrar y dimensionar el logo PNG en móvil */
-    .banner-logo-animated {
-        top: 20px; 
-        left: 50%; 
-        width: 200px;
-        transform: translateX(-50%) translateY(-20px); 
-    }
-    .banner-overlay.is-visible .banner-logo-animated {
-        transform: translateX(-50%) translateY(0);
-    }
-    
-    .paquetes {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-    .package-card, 
-    .testimonial-card,
-    .contact-form-block,
-    .faro-image-block {
-        width: 100%; /* Ocupan todo el ancho de la pantalla */
-        max-width: 100%;
-        margin: 0;
-    }
-}
-
-
-
-
-
-
-/* =================================================== */
-/* === 7. NUEVA SECCIÓN: FORMULARIO + FARO LADO A LADO === */
-/* =================================================== */
 
 .section-contact-combined {
-    padding: 80px 40px;
-    background-color: var(--color-card-bg); /* Fondo gris/beige claro para contraste */
-}
-.contact-combined-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 60px;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-.contact-form-block {
-    flex: 1;
-    max-width: 500px;
-}
-.contact-form-block .section-title {
-    text-align: left;
-    margin-bottom: 30px;
+    padding: 110px 32px;
+    background: var(--color-background);
 }
 
-/* Reutilizamos el estilo del formulario que ya tenías */
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.contact-combined-container {
+    display: grid;
+    grid-template-columns: 1fr 0.82fr;
+    align-items: center;
+    gap: 70px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.contact-form-block {
     width: 100%;
 }
-.contact-form input, .contact-form textarea {
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    color: #333;
+
+.contact-form-block .section-title {
+    margin-bottom: 30px;
+    text-align: left;
 }
+
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.contact-form input,
 .contact-form textarea {
-    min-height: 120px;
+    width: 100%;
+    border: 1px solid #dfe7e4;
+    border-radius: 12px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 0.94rem;
+    outline: none;
+    padding: 15px 16px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(93, 193, 181, 0.12);
+}
+
+.contact-form input[name="00Nak0000225gu5"],
+.contact-form textarea,
+.contact-form button {
+    grid-column: 1 / -1;
+}
+
+.contact-form textarea {
+    min-height: 130px;
     resize: vertical;
+}
+
+.contact-form button {
+    justify-self: start;
 }
 
 .faro-image-block {
-    flex: 1;
-    max-width: 350px;
-    text-align: center;
+    position: relative;
 }
+
 .faro-combined-image {
     width: 100%;
-    height: 350px; /* Altura definida para la imagen del faro */
+    height: 520px;
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg);
     object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 10px;
 }
+
 .faro-caption {
-    font-size: 1.1rem;
-    font-weight: 600;
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    max-width: 220px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
     color: var(--color-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
 }
 
+.footer {
+    background: #0d2d3d;
+    color: var(--color-white);
+    padding: 70px 32px 20px;
+}
 
+.footer-container-simplified,
+.footer-info-group,
+.footer-bottom {
+    max-width: 1180px;
+    margin: 0 auto;
+}
 
+.footer-info-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    padding-bottom: 50px;
+}
 
+.contact-title {
+    margin-bottom: 16px;
+    color: var(--color-accent);
+    font-size: 1.05rem;
+}
 
+.contact-details p {
+    margin: 5px 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+}
 
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.82rem;
+}
 
+@media (max-width: 1000px) {
+    .menu-toggle {
+        display: block;
+    }
 
+    .nav-menu {
+        position: absolute;
+        top: 76px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        border: 1px solid rgba(18, 52, 71, 0.08);
+        border-radius: 18px;
+        background: var(--color-white);
+        box-shadow: var(--shadow-lg);
+    }
 
+    .nav-menu.is-open {
+        display: block;
+    }
+
+    .nav-menu ul {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 12px;
+    }
+
+    .nav-menu a::after {
+        display: none;
+    }
+
+    .mision-content,
+    .contact-combined-container {
+        grid-template-columns: 1fr;
+    }
+
+    .packages-grid,
+    .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mision-image {
+        height: 420px;
+    }
+
+    .service-item {
+        grid-template-columns: 120px 1fr;
+    }
+
+    .service-image {
+        width: 120px;
+        height: 120px;
+    }
+
+    .faro-combined-image {
+        height: 420px;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-top: 68px;
+    }
+
+    .header-container {
+        height: 68px;
+        padding: 0 20px;
+    }
+
+    .nav-menu {
+        top: 68px;
+    }
+
+    .section-banner {
+        min-height: calc(100vh - 68px);
+    }
+
+    .banner-overlay {
+        padding: 80px 20px 60px;
+    }
+
+    .banner-logo-animated {
+        width: 84px;
+        margin-bottom: 28px;
+    }
+
+    .banner-title {
+        font-size: clamp(2.7rem, 14vw, 4.2rem);
+    }
+
+    .section-mision,
+    .section-packages,
+    .section-agency-services,
+    .section-testimonials,
+    .section-contact-combined {
+        padding: 80px 20px;
+    }
+
+    .section-paquetes-bottom {
+        padding-bottom: 80px;
+    }
+
+    .section-title {
+        margin-bottom: 32px;
+    }
+
+    .mision-content,
+    .contact-combined-container {
+        gap: 42px;
+    }
+
+    .mision-text .section-title,
+    .contact-form-block .section-title {
+        text-align: center;
+    }
+
+    .mision-icon {
+        margin: 0 auto;
+    }
+
+    .mision-text {
+        text-align: center;
+    }
+
+    .mision-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .mision-image {
+        height: 330px;
+    }
+
+    .packages-grid,
+    .testimonials-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-image-container {
+        height: 220px;
+    }
+
+    .package-list {
+        min-height: auto;
+    }
+
+    .service-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .service-image {
+        width: 100%;
+        height: 220px;
+    }
+
+    .testimonial-card > p {
+        min-height: auto;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+        grid-column: 1;
+    }
+
+    .contact-form button {
+        justify-self: stretch;
+    }
+
+    .faro-combined-image {
+        height: 360px;
+    }
+
+    .footer-info-group {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
